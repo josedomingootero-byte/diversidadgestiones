@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tendencias en Administración Moderna</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        
+        body { 
+            font-family: 'Plus+Jakarta+Sans', sans-serif; 
+            background-color: #f8fafc;
+        }
+
+        .wheel-sector {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            filter: saturate(0.8);
+        }
+
+        .wheel-sector:hover {
+            filter: saturate(1.2);
+            transform: scale(1.02);
+        }
+
+        .wheel-sector.active {
+            filter: saturate(1.5);
+            stroke: #fff;
+            stroke-width: 2px;
+        }
+
+        .esg-panel {
+            background: linear-gradient(180deg, #1e293b 0%, #334155 100%);
+        }
+
+        .time-card {
+            transition: all 0.3s ease;
+        }
+
+        .time-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* Rotación suave para la rueda de fondo si se desea */
+        .subtle-rotate {
+            animation: rotate 60s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 py-8 px-6 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">Administración Moderna</h1>
+                <p class="text-slate-500 mt-1">Personas, Bienestar y Sustentabilidad como imperativos estratégicos.</p>
+            </div>
+            <div class="flex items-center gap-3 bg-indigo-50 px-4 py-2 rounded-full border border-indigo-100">
+                <i data-lucide="globe" class="text-indigo-600 w-5 h-5"></i>
+                <span class="text-sm font-semibold text-indigo-700">Enfoque Global ESG</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-6 lg:p-10">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            
+            <!-- SECTION LEFT: ESG DIMENSION (Lateral Transversal) -->
+            <aside class="lg:col-span-3 space-y-6">
+                <div class="esg-panel p-6 rounded-3xl text-white shadow-xl overflow-hidden relative">
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <i data-lucide="shield-check" class="text-emerald-400 w-8 h-8"></i>
+                            <h2 class="text-2xl font-bold">Criterios ESG</h2>
+                        </div>
+                        <p class="text-slate-300 text-sm mb-8">La base ética de la gestión moderna.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="border-l-2 border-emerald-500 pl-4">
+                                <h3 class="font-bold text-emerald-400 uppercase text-xs tracking-widest mb-1">Ambiental (E)</h3>
+                                <p class="text-xs text-slate-300">Descarbonización, gestión de residuos y eficiencia energética.</p>
+                            </div>
+                            <div class="border-l-2 border-blue-500 pl-4">
+                                <h3 class="font-bold text-blue-400 uppercase text-xs tracking-widest mb-1">Social (S)</h3>
+                                <p class="text-xs text-slate-300">Derechos humanos, diversidad y relación con la comunidad.</p>
+                            </div>
+                            <div class="border-l-2 border-purple-500 pl-4">
+                                <h3 class="font-bold text-purple-400 uppercase text-xs tracking-widest mb-1">Gobernanza (G)</h3>
+                                <p class="text-xs text-slate-300">Transparencia, ética directiva y lucha contra la corrupción.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-600 p-6 rounded-3xl text-white shadow-lg">
+                    <i data-lucide="quote" class="w-8 h-8 opacity-20 mb-2"></i>
+                    <p class="italic text-sm leading-relaxed">
+                        "La sustentabilidad no es una opción ética, es un imperativo de supervivencia competitiva."
+                    </p>
+                </div>
+            </aside>
+
+            <!-- CENTER: WHEEL OF TRENDS -->
+            <div class="lg:col-span-6 flex flex-col items-center">
+                <h2 class="text-2xl font-bold mb-8 text-slate-800 flex items-center gap-2">
+                    <i data-lucide="rotate-cw" class="text-indigo-600"></i>
+                    Rueda de Tendencias Blandas
+                </h2>
+                
+                <div class="relative w-full max-w-[450px] aspect-square">
+                    <svg viewBox="0 0 100 100" class="w-full h-full transform -rotate-90">
+                        <!-- Definiciones para filtros -->
+                        <defs>
+                            <filter id="shadow">
+                                <feDropShadow dx="0" dy="0" stdDeviation="1" flood-opacity="0.2"/>
+                            </filter>
+                        </defs>
+                        
+                        <!-- Sectores de la rueda (6 sectores = 60 grados cada uno) -->
+                        <path class="wheel-sector" id="sector-0" d="M 50 50 L 100 50 A 50 50 0 0 1 75 93.3 Z" fill="#6366f1" onclick="showTrend(0)"></path>
+                        <path class="wheel-sector" id="sector-1" d="M 50 50 L 75 93.3 A 50 50 0 0 1 25 93.3 Z" fill="#8b5cf6" onclick="showTrend(1)"></path>
+                        <path class="wheel-sector" id="sector-2" d="M 50 50 L 25 93.3 A 50 50 0 0 1 0 50 Z" fill="#ec4899" onclick="showTrend(2)"></path>
+                        <path class="wheel-sector" id="sector-3" d="M 50 50 L 0 50 A 50 50 0 0 1 25 6.7 Z" fill="#f43f5e" onclick="showTrend(3)"></path>
+                        <path class="wheel-sector" id="sector-4" d="M 50 50 L 25 6.7 A 50 50 0 0 1 75 6.7 Z" fill="#f59e0b" onclick="showTrend(4)"></path>
+                        <path class="wheel-sector" id="sector-5" d="M 50 50 L 75 6.7 A 50 50 0 0 1 100 50 Z" fill="#10b981" onclick="showTrend(5)"></path>
+                        
+                        <!-- Círculo central -->
+                        <circle cx="50" cy="50" r="15" fill="white" filter="url(#shadow)"></circle>
+                    </svg>
+                    
+                    <!-- Labels flotantes para la rueda -->
+                    <div class="absolute inset-0 pointer-events-none flex items-center justify-center font-bold text-[10px] md:text-xs uppercase text-white tracking-tighter">
+                        <span style="position:absolute; top:35%; left:75%;">Diversidad</span>
+                        <span style="position:absolute; top:75%; left:50%; transform:translateX(-50%);">Estrés</span>
+                        <span style="position:absolute; top:75%; left:10%;">Participación</span>
+                        <span style="position:absolute; top:35%; left:-5%;">Aprendizaje</span>
+                        <span style="position:absolute; top:10%; left:35%;">Bienestar</span>
+                        <span style="position:absolute; top:25%; left:65%;">Innovación</span>
+                    </div>
+                </div>
+
+                <!-- Detalles de la tendencia seleccionada -->
+                <div id="trend-details" class="mt-10 w-full bg-white p-8 rounded-3xl shadow-xl border border-slate-100 min-h-[200px] flex flex-col justify-center animate-fade-in">
+                    <div class="text-center text-slate-400">
+                        <i data-lucide="mouse-pointer-2" class="mx-auto w-10 h-10 mb-2"></i>
+                        <p>Selecciona una tendencia de la rueda para profundizar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: SUMMARY / KPI -->
+            <div class="lg:col-span-3 space-y-6">
+                <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-100">
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i data-lucide="trending-up" class="text-indigo-600"></i>
+                        Impacto Moderno
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-end">
+                            <span class="text-xs text-slate-500">Innovación</span>
+                            <span class="text-sm font-bold text-indigo-600">+45%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                            <div class="bg-indigo-500 h-full w-[45%]"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-end">
+                            <span class="text-xs text-slate-500">Retención Talento</span>
+                            <span class="text-sm font-bold text-emerald-600">+60%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                            <div class="bg-emerald-500 h-full w-[60%]"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-end">
+                            <span class="text-xs text-slate-500">Agilidad</span>
+                            <span class="text-sm font-bold text-amber-600">+30%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                            <div class="bg-amber-500 h-full w-[30%]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-100">
+                    <h3 class="font-bold text-slate-800 mb-2">Inteligencia Colectiva</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        La administración participativa permite que las decisiones no solo vengan de la jerarquía, sino de la experiencia compartida.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM SECTION: TIME MANAGEMENT TECHNIQUES -->
+        <section class="mt-20">
+            <div class="flex flex-col items-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">Técnicas de Gestión del Tiempo</h2>
+                <div class="h-1 w-20 bg-indigo-600 mt-2 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="time-card bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center mb-4">
+                        <i data-lucide="timer" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2">Técnica Pomodoro</h3>
+                    <p class="text-xs text-slate-500">Bloques de 25 min de foco profundo seguidos de 5 min de descanso para mantener la agilidad mental.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="time-card bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-4">
+                        <i data-lucide="layout-grid" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2">Matriz Eisenhower</h3>
+                    <p class="text-xs text-slate-500">Clasificar tareas por Urgencia e Importancia para priorizar el valor estratégico sobre la crisis.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="time-card bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-4">
+                        <i data-lucide="pie-chart" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2">Regla 80/20</h3>
+                    <p class="text-xs text-slate-500">El principio de Pareto: el 20% de las actividades genera el 80% de los resultados significativos.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="time-card bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mb-4">
+                        <i data-lucide="calendar-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2">Time Blocking</h3>
+                    <p class="text-xs text-slate-500">Asignar espacios específicos en el calendario para tareas concretas, evitando el multitasking.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-100 py-12 px-6 mt-20 border-t border-slate-200">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-slate-400 text-sm font-medium uppercase tracking-widest mb-4">Fundamentos de Administración</p>
+            <p class="text-slate-600 leading-relaxed italic">
+                "Administrar hoy es armonizar el bienestar humano con la eficiencia organizacional y el respeto al ecosistema."
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Data de las tendencias
+        const trends = [
+            {
+                title: "Diversidad Laboral",
+                icon: "users",
+                color: "text-indigo-600",
+                bg: "bg-indigo-50",
+                desc: "Va más allá del género o la etnia; busca la diversidad cognitiva para potenciar la innovación y evitar el pensamiento de grupo.",
+                kpi: "Potencia la creatividad en un 45%."
+            },
+            {
+                title: "Gestión del Estrés",
+                icon: "wind",
+                color: "text-purple-600",
+                bg: "bg-purple-50",
+                desc: "Implementación de programas de bienestar y salud mental para proteger el talento y evitar el síndrome de burnout.",
+                kpi: "Reduce la rotación voluntaria en un 30%."
+            },
+            {
+                title: "Administración Participativa",
+                icon: "handshake",
+                color: "text-pink-600",
+                bg: "bg-pink-50",
+                desc: "Involucrar activamente a los niveles operativos en la toma de decisiones estratégicas para activar la inteligencia colectiva.",
+                kpi: "Mejora el compromiso laboral en un 55%."
+            },
+            {
+                title: "Aprendizaje Organizacional",
+                icon: "graduation-cap",
+                color: "text-red-600",
+                bg: "bg-red-50",
+                desc: "Creación de una cultura de curiosidad donde el error es fuente de datos y la capacitación es un flujo constante.",
+                kpi: "Mantiene la competitividad a largo plazo."
+            },
+            {
+                title: "Bienestar Laboral",
+                icon: "heart",
+                color: "text-amber-600",
+                bg: "bg-amber-50",
+                desc: "Enfoque en el equilibrio vida-trabajo, flexibilidad y espacios que promuevan la felicidad y la productividad natural.",
+                kpi: "Incrementa la productividad en un 31%."
+            },
+            {
+                title: "Innovación Abierta",
+                icon: "lightbulb",
+                color: "text-emerald-600",
+                bg: "bg-emerald-50",
+                desc: "Colaboración con agentes externos (clientes, startups, universidades) para acelerar el desarrollo tecnológico y de procesos.",
+                kpi: "Acelera el time-to-market en un 40%."
+            }
+        ];
+
+        function showTrend(index) {
+            const detailContainer = document.getElementById('trend-details');
+            const data = trends[index];
+
+            // Reset sectors
+            document.querySelectorAll('.wheel-sector').forEach(s => s.classList.remove('active'));
+            // Set active
+            document.getElementById(`sector-${index}`).classList.add('active');
+
+            detailContainer.innerHTML = `
+                <div class="animate-fade-in">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="p-4 ${data.bg} ${data.color} rounded-2xl">
+                            <i data-lucide="${data.icon}" class="w-10 h-10"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold text-slate-800">${data.title}</h3>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Tendencia Estratégica</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-lg leading-relaxed mb-6 italic">
+                        "${data.desc}"
+                    </p>
+                    <div class="flex items-center gap-2 text-indigo-600 font-bold bg-indigo-50 p-3 rounded-xl w-fit">
+                        <i data-lucide="bar-chart" class="w-5 h-5"></i>
+                        ${data.kpi}
+                    </div>
+                </div>
+            `;
+            
+            lucide.createIcons();
+        }
+
+        // Initialize icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
